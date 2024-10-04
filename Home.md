@@ -10,8 +10,8 @@ A continuación se encuentran los siguientes apartados:
     5. Estructura de archivos
 2. [Resultados de pruebas unitarias](https://github.com/luis-nav/http-os-project/wiki/Pruebas-unitarias)
 3. Manual de Usuario
-    2. Tipos del servidor
-    3. Uso de la librería
+    1. Tipos del servidor
+    1. Uso de la librería
 
 
 ## Descripción del servidor
@@ -39,9 +39,10 @@ Para las pruebas, se incluyó la colección de requests de postman que se utiliz
 ## Estructura de archivos
 La estructura de archivos del proyecto es relativamente sencilla. Se cuenta con la carpeta base, que tiene archivos generales del proyecto como _.gitignore_ y _Cargo.toml_. Después se cuenta con la carpeta de _src_, que contiene los archivos rust del proyecto. Los archivos siguen la estructura que se muestra en el diseño del proyecto. Se tienen los 3 crates principales: _main_, _app_ y _http_. El _main_ contiene el punto de entrada de la aplicación. El archivo _app_ contiene todas las funcionalidades de la mini-aplicación desarrollada sobre el servidor. Por último, el crate _http_ está conformado por el archivo principal del crate y la carpeta con archivos que cumplen la función de submódulos de _http_, que son: _parser_, _pool_ y _router_.
 * src
-    * main
-    * app
+    * main.rs
+    * app.rs
     * http
-        * parser
-        * pool
-        * router
+    * http
+        * parser.rs
+        * pool.rs
+        * router.rs
