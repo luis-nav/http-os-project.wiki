@@ -4,10 +4,44 @@
 A continuación se encuentran los siguientes apartados:
 
 1. Documentación detallada de la arquitectura
-    1. Descripción del servidor
-    2. Descripción del manejo de la concurrencia
+    1. Descripción del servidor y manejo de concurrencia
     3. Implementación de cookies
     4. Comandos para ejecutar y probar
     5. Estructura de archivos
-2. Resultados de pruebas unitarias
+2. [Resultados de pruebas unitarias](https://github.com/luis-nav/http-os-project/wiki/Pruebas-unitarias)
 3. Manual de Usuario
+    2. Tipos del servidor
+    3. Uso de la librería
+
+
+## Descripción del servidor
+La aplicación está construida según el siguiente diseño.
+
+![Disenno HttpServer](https://github.com/user-attachments/assets/4b61f50f-aa67-49cd-94dd-4de8e0b01862)
+
+El servidor como tal está constituido por 2 partes principales: una pool de threads y un hashmap de controladores. La pool de threads, tiene el número que indique el desarrollador en el constructor y están esperando por ser utilizadas por el servidor. El servidor recibe los request en el puerto indicado y procede a delegarle el procesamiento a alguno de los threads instanciados. El hashmap de controladores es el que se encarga del enrutamiento de los diferentes requests a su debido controlador. Los controladores son creados por los usuarios de la librería como funciones que reciben un objeto de tipo Request y devuelven un objeto de tipo Response. Después de ser definidos, pueden ser añadidos al servidor utilizando los diferentes métodos get, post, put, patch o delete. A estos métodos, se les añade la ruta que deben procesar y el puntero de la función.
+
+## Manejo de cookies
+El manejo de cookies está implementado dentro de las funciones de parsing de los requests y las responses. Ambos objetos tienen un hashmap de string a string que es procesado al recibir un request o al mandar la response respectivamente. Los cookies se limitan a ser cookies de sesión, por lo que expiran cuando el usuario termina su "navegación" en la respectiva plataforma que está utilizando.
+
+## Comandos para ejecutar y probar
+
+Para ejecutar la aplicación, se utilizó la herramienta de docker para abstraer complicaciones con dependencias, versiones y sistemas operativos. En el repositorio se cuenta con el _Dockerfile_ que se utiliza para crear la imagen de la aplicación.
+```bash
+docker build . -t httprust
+```
+Una vez construida la imagen de la aplicación, se debe de crear un contenedor que corra la imagen. Es importante indicar el puerto que se quiere exponer para la aplicación, ya que sino no podrá ser accedido desde afuera de la máquina virtual. Además, para sacar provecho a la concurrencia, se debe indicar la fracción del número de cpus que se le asignarán a la máquina virtual. Para esto, se debe utilizar el siguiente comando.
+```bash
+docker run --cpus 0.5 -p 8080:8080 --name http_instance httprust
+```
+Para las pruebas, se incluyó la colección de requests de postman que se utilizaron, se encuentran en el archivo _SOHTTP.postman_collection.json_. Este archivo puede ser abierto en postman y servirá para las rutas de la mini-app.
+
+## Estructura de archivos
+La estructura de archivos del proyecto es relativamente sencilla. Se cuenta con la carpeta base, que tiene archivos generales del proyecto como _.gitignore_ y _Cargo.toml_. Después se cuenta con la carpeta de _src_, que contiene los archivos rust del proyecto. Los archivos siguen la estructura que se muestra en el diseño del proyecto. Se tienen los 3 crates principales: _main_, _app_ y _http_. El _main_ contiene el punto de entrada de la aplicación. El archivo _app_ contiene todas las funcionalidades de la mini-aplicación desarrollada sobre el servidor. Por último, el crate _http_ está conformado por el archivo principal del crate y la carpeta con archivos que cumplen la función de submódulos de _http_, que son: _parser_, _pool_ y _router_.
+* src
+    * main
+    * app
+    * http
+        * parser
+        * pool
+        * router
