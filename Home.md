@@ -24,7 +24,7 @@ El servidor como tal está constituido por 2 partes principales: una pool de thr
 * Mutex (Mutual Exclusion): Es un mecanismo de sincronización que asegura que solo un hilo puede acceder a un recurso compartido a la vez.
 * RWLock: Es un bloqueo de lectura/escritura que permite a múltiples threads leer datos simultáneamente, pero asegura que solo un thread pueda escribir en un momento dado, previniendo así condiciones de carrera.
 * Lazy Static: Es útil para inicializar variables globales que no tienen un valor constante, y cuyo valor debe ser calculado o depende de datos que no están disponibles en tiempo de compilación.
-* Atomic: Es un tipo de variable que permite realizar operaciones atomícas, lo cual es crucial para asegurar que ciertos cálculos se realicen sin interrupciones y para prevenir problemas de sincronización.
+* Atomic: Es un tipo de variable que permite realizar operaciones atómicas, lo cual es crucial para asegurar que ciertos cálculos se realicen sin interrupciones y para prevenir problemas de sincronización.
 
 ## Manejo de cookies
 El manejo de cookies está implementado dentro de las funciones de parsing de los requests y las responses. Ambos objetos tienen un hashmap de string a string que es procesado al recibir un request o al mandar la response respectivamente. Los cookies se limitan a ser cookies de sesión, por lo que expiran cuando el usuario termina su "navegación" en la respectiva plataforma que está utilizando.
