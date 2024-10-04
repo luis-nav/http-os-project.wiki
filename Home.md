@@ -14,7 +14,7 @@ A continuación se encuentran los siguientes apartados:
     1. Uso de la librería
 
 
-## Descripción del servidor
+## Descripción del servidor y manejo de concurrencia
 La aplicación está construida según el siguiente diseño.
 
 ![Disenno HttpServer](https://github.com/user-attachments/assets/4b61f50f-aa67-49cd-94dd-4de8e0b01862)
