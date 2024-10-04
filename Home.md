@@ -41,7 +41,7 @@ La estructura de archivos del proyecto es relativamente sencilla. Se cuenta con 
 * src
     * main.rs
     * app.rs
-    * http
+    * http.rs
     * http
         * parser.rs
         * pool.rs
